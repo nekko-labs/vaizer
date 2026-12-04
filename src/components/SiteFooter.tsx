@@ -53,17 +53,30 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted sm:px-8">
-          A{' '}
-          <a
-            href={site.parentUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-fg"
-          >
-            {site.parentName}
-          </a>{' '}
-          project.
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-5 text-xs text-muted sm:px-8">
+          <p>
+            A{' '}
+            <a
+              href={site.parentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-fg"
+            >
+              {site.parentName}
+            </a>{' '}
+            project.
+          </p>
+          <p>
+            From Nekko Labs:{' '}
+            <a
+              href="https://nekkoagent.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-fg"
+            >
+              Nekko Agent
+            </a>
+          </p>
         </div>
       </div>
     </footer>
