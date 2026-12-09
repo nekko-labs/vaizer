@@ -145,6 +145,14 @@ Point Vaizer at *any* public skill and get the same workflow breakdown, even if 
 - Graceful handling of unreachable / unparseable sources `[shipped]`
 - Deeper parse (multi-file skills, sub-skills) `[shipped]`
 
+### MCP servers: the catalog Hypergate reads
+A list of every MCP server Nekko Labs has checked, with the exact way to connect each one (the vendor's hosted endpoint, or the command or Docker image to run it locally) at `/mcp`, and the same list as JSON at `/api/mcp-servers`. *Why:* a search for a service in the MCP registry often turns up third-party wrappers before the vendor's own server (a search for freee showed none of freee's), so the useful thing is a short list where each entry says who runs it and what backs that claim. Vaizer is the source of truth; Hypergate pulls this list instead of keeping its own, so a server added here reaches Hypergate users without a Hypergate release.
+
+- `/mcp` page: search by service, vendor or task, category filters, one card per server with an Official / Nekko Labs / recommended marker, each connection option with a copyable URL or command, required env vars, setup notes, docs link, and "Why it's marked official" where the evidence is not obvious. `/mcp#<id>` links to one server and `?q=` / `?cat=` make a filtered view shareable `[shipped]`
+- `GET /api/mcp-servers`: CORS-open JSON (`schemaVersion: 1`), each server's connection fields in Hypergate's `RegistryEntry` shape plus `category`, `vendor`, `evidence` and an absolute `page` URL; cached 1h with stale-while-revalidate `[shipped]`
+- `official` only on evidence: the vendor's own docs, on its own domain, naming the server. Listings with nothing fixed to add (an n8n instance's built-in server, Hypergate's own gateway) carry `addable: false` and show their setup note instead `[shipped]`
+- First 27 servers: Hypergate's curated catalog as of 2026-12-09 (including freee and freee Sign), plus Floop, n8n and Hypergate `[shipped]`
+
 ### Prompts: workbench (storage, versioning, analysis)
 Write, store, and analyze prompts in one place at `/prompts`. *Why:* prompts drive everything agents do, but they get written in whatever text box is nearest and judged only after the run; the workbench makes them reviewable assets.
 

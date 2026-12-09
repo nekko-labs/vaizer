@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: url('/'), changeFrequency: 'weekly', priority: 1 },
     { url: url('/skills'), changeFrequency: 'daily', priority: 0.9 },
+    { url: url('/mcp'), changeFrequency: 'weekly', priority: 0.9 },
     { url: url('/prompts'), changeFrequency: 'weekly', priority: 0.8 },
     { url: url('/config'), changeFrequency: 'weekly', priority: 0.8 },
     { url: url('/hud'), changeFrequency: 'weekly', priority: 0.8 },

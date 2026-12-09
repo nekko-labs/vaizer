@@ -55,6 +55,7 @@ export function CommandPalette() {
   const commands = useMemo<Command[]>(() => {
     const leaderFor: Record<string, string> = {
       '/skills': 's',
+      '/mcp': 'm',
       '/prompts': 'p',
       '/config': 'c',
       '/hud': 'h',
