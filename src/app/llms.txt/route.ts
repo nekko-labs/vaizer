@@ -41,6 +41,7 @@ Vaizer makes agent work legible. Paste a skill and see the workflow it actually 
 ## What is here
 
 - **[Skills](${site.url}/skills)**: search any skill, from our catalog or anywhere on GitHub, and see exactly how it runs as a workflow graph (trigger, agent steps, tool calls, decisions, output) before installing it. There is also a public JSON catalog at ${site.url}/api/skills.
+- **[MCP servers](${site.url}/mcp)**: every MCP server we have checked, with the exact way to connect it (the vendor's hosted endpoint or the local command) and what backs each "official" label. Hypergate reads this list.
 - **[Prompts](${site.url}/prompts)**: write, store, and version prompts, and analyze each one: issues and weak points, the decisions it hands to the model, cost per model, and which model should run it.
 - **[Prompt config](${site.url}/config)**: feature-flag prompts per project and environment. Toggle what is served in development, staging, and production, and cache or invalidate prompts like a flag.
 - **[Agent HUD](${site.url}/hud)**: a command center for every agent session, long-running loops and short chats together, with progress, spend, and an attention queue that surfaces the ones that actually need you.
@@ -50,6 +51,7 @@ Vaizer makes agent work legible. Paste a skill and see the workflow it actually 
 
 - [Home](${site.url}/): the pitch and the feature tour.
 - [Skills](${site.url}/skills): the catalog and the workflow visualizer.
+- [MCP servers](${site.url}/mcp): the MCP server catalog.
 - [Prompts](${site.url}/prompts): the prompt workbench.
 - [Prompt config](${site.url}/config): per-environment prompt flags.
 - [Agent HUD](${site.url}/hud): the session command center.
@@ -64,6 +66,7 @@ ${catalog}
 ## API
 
 - \`GET ${site.url}/api/skills\`: the public skills catalog as JSON.
+- \`GET ${site.url}/api/mcp-servers\`: the MCP server catalog as JSON, with each server's connection details.
 
 ## Elsewhere
 

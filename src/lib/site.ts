@@ -22,6 +22,7 @@ export const site = {
 
 export const nav: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Skills', href: '/skills' },
+  { label: 'MCP', href: '/mcp' },
   { label: 'Prompts', href: '/prompts' },
   { label: 'Config', href: '/config' },
   { label: 'HUD', href: '/hud' },
