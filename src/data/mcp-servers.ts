@@ -552,6 +552,22 @@ export const mcpServers: McpServer[] = [
     evidence: "Brex's own developer docs (developer.brex.com/docs/mcp) name https://api.brex.com/mcp, and the endpoint is on Brex's API domain. It registers clients automatically."
   },
   {
+    id: "wise",
+    name: "Wise",
+    description: "Wise: balances, transactions, recipients and quotes for exchange rates and fees. Read-only apart from quotes; it cannot send or change anything. Browser sign-in.",
+    runtime: "remote",
+    command: "",
+    url: "https://mcp.wise.com/mcp",
+    transport: "http",
+    auth: "oauth",
+    official: true,
+    note: "Wise identifies apps by a published client metadata document instead of registering them, so signing in through Hypergate needs a release newer than v1.38.13.",
+    homepage: "https://docs.wise.com/mcp/wise-mcp",
+    category: "finance",
+    vendor: "Wise",
+    evidence: "Wise's own docs (docs.wise.com/mcp/wise-mcp) describe this server, and the endpoint is on Wise's domain with Wise's authorization endpoint (wise.com/v2/oauth/authorize). It accepts only client ID metadata documents, no dynamic registration."
+  },
+  {
     id: "figma-devmode",
     name: "Figma (Dev Mode, local)",
     description: "Figma's local Dev Mode server, served by the Figma desktop app on your machine. No sign-in, no data leaves localhost.",
