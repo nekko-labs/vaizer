@@ -22,7 +22,7 @@ export type McpRuntime = 'process' | 'docker' | 'remote';
 export type McpTransport = 'http' | 'sse';
 export type McpAuth = 'none' | 'oauth' | 'token';
 
-export type McpCategory = 'nekko' | 'dev' | 'cloud' | 'data' | 'design' | 'productivity' | 'business' | 'browser';
+export type McpCategory = 'nekko' | 'dev' | 'cloud' | 'data' | 'design' | 'productivity' | 'finance' | 'business' | 'browser';
 
 export const mcpCategoryLabels: Record<McpCategory, string> = {
   nekko: 'Nekko Labs',
@@ -31,7 +31,8 @@ export const mcpCategoryLabels: Record<McpCategory, string> = {
   data: 'Databases & data',
   design: 'Design & media',
   productivity: 'Work & projects',
-  business: 'Business & finance',
+  finance: 'Finance & accounting',
+  business: 'Business & marketing',
   browser: 'Browser',
 };
 
@@ -423,7 +424,7 @@ export const mcpServers: McpServer[] = [
       }
     ],
     homepage: "https://github.com/freee/freee-mcp",
-    category: "business",
+    category: "finance",
     vendor: "freee",
     evidence: "freee's knowledge base on its own corporate domain (freee.co.jp/kb/kb-ai/freee-mcp/) names both the hosted endpoint and github.com/freee/freee-mcp, and the hosted endpoint is on freee's own domain. The npm package freee-mcp is unscoped, so the package name proves nothing about its publisher: the local option is freee's because freee's own page points at it."
   },
@@ -442,9 +443,113 @@ export const mcpServers: McpServer[] = [
     official: true,
     note: "Run `npx --package=freee-mcp -- freee-sign-mcp configure` in a terminal once first: it saves your freee Sign app credentials and signs you in.",
     homepage: "https://github.com/freee/freee-mcp",
-    category: "business",
+    category: "finance",
     vendor: "freee",
     evidence: "freee-sign-mcp is a second command inside the freee-mcp package, not its own npm package. freee has no hosted server for Sign yet."
+  },
+  {
+    id: "xero",
+    name: "Xero",
+    description: "Xero accounting: invoices, contacts, bank transactions, payments, manual journals and reports. Browser sign-in with your own Xero app.",
+    runtime: "remote",
+    command: "",
+    url: "https://api.xero.com/mcp/v1",
+    transport: "http",
+    auth: "oauth",
+    scope: "openid profile email offline_access accounting.invoices.read accounting.contacts.read accounting.banktransactions.read accounting.payments.read accounting.manualjournals.read accounting.settings.read accounting.reports.profitandloss.read accounting.reports.balancesheet.read accounting.reports.trialbalance.read accounting.reports.aged.read",
+    official: true,
+    note: "Xero has no automatic app registration, so sign-in needs a one-time Xero app (Hypergate walks you through it). The default scopes are read-only; tools that create, update or void records need the matching write scopes. Xero includes Remote MCP on paid plans; free plans reach only the demo company.",
+    oauthApp: {
+      registerUrl: "https://developer.xero.com/app/manage",
+      docsUrl: "https://developer.xero.com/documentation/guides/remote-mcp/overview/",
+      hint: "Choose the Mobile or desktop app (auth code with PKCE) type and paste Hypergate's redirect URI.",
+    },
+    connections: [
+      {
+        id: "oauth",
+        label: "Sign in with Xero",
+        description: "Xero's hosted server. Needs a one-time Xero app for the browser sign-in.",
+        runtime: "remote",
+        command: "",
+        url: "https://api.xero.com/mcp/v1",
+        transport: "http",
+        auth: "oauth",
+        scope: "openid profile email offline_access accounting.invoices.read accounting.contacts.read accounting.banktransactions.read accounting.payments.read accounting.manualjournals.read accounting.settings.read accounting.reports.profitandloss.read accounting.reports.balancesheet.read accounting.reports.trialbalance.read accounting.reports.aged.read",
+        note: "The default scopes are read-only; tools that create, update or void records need the matching write scopes.",
+        oauthApp: {
+          registerUrl: "https://developer.xero.com/app/manage",
+          docsUrl: "https://developer.xero.com/documentation/guides/remote-mcp/overview/",
+          hint: "Choose the Mobile or desktop app (auth code with PKCE) type and paste Hypergate's redirect URI.",
+        }
+      },
+      {
+        id: "local",
+        label: "Run locally",
+        description: "Xero's open-source server (npm @xeroapi/xero-mcp-server) on this machine, with a Xero custom connection.",
+        runtime: "process",
+        command: "npx",
+        args: [
+          "-y",
+          "@xeroapi/xero-mcp-server@latest"
+        ],
+        requires: [
+          "XERO_CLIENT_ID",
+          "XERO_CLIENT_SECRET"
+        ],
+        note: "Uses a custom connection's client ID and secret. Xero offers custom connections only in the US, UK, Australia and New Zealand."
+      }
+    ],
+    homepage: "https://developer.xero.com/documentation/guides/remote-mcp/overview/",
+    category: "finance",
+    vendor: "Xero",
+    evidence: "The hosted endpoint is on Xero's own API domain and serves Xero's OAuth resource metadata (authorization server identity.xero.com); Xero's developer docs and devblog.xero.com announce it. The local server is the @xeroapi npm scope, published from github.com/XeroAPI, the org Xero's developer portal uses. The developer portal renders in the browser, so the docs page could not be read with a plain fetch."
+  },
+  {
+    id: "mercury",
+    name: "Mercury",
+    description: "Mercury banking: accounts, transactions, transfers, cards, recipients and bookkeeping. Browser sign-in. In beta.",
+    runtime: "remote",
+    command: "",
+    url: "https://mcp.mercury.com/mcp",
+    transport: "http",
+    auth: "oauth",
+    official: true,
+    homepage: "https://docs.mercury.com/docs/connecting-mercury-mcp",
+    category: "finance",
+    vendor: "Mercury",
+    evidence: "Mercury's own docs (docs.mercury.com/docs/connecting-mercury-mcp) name https://mcp.mercury.com/mcp, and the endpoint is on Mercury's domain. It registers clients automatically, so there is nothing to set up first."
+  },
+  {
+    id: "ramp",
+    name: "Ramp",
+    description: "Ramp spend management: transactions, cards, bills, reimbursements, approvals and budgets, with your own Ramp permissions. Browser sign-in.",
+    runtime: "remote",
+    command: "",
+    url: "https://mcp.ramp.com/mcp",
+    transport: "http",
+    auth: "oauth",
+    official: true,
+    note: "Ramp allowlists the redirect URIs it accepts. If sign-in says \"The app you are using is not currently supported\", ask Ramp to allowlist Hypergate's redirect URI (docs.ramp.com/developer-api/v1/mcp-redirect-whitelist-request). Your Ramp role must include AI tools. For several businesses, use https://mcp.ramp.com/<name>/mcp per business so each keeps its own sign-in.",
+    homepage: "https://docs.ramp.com/llms-guides/ramp-mcp.txt",
+    category: "finance",
+    vendor: "Ramp",
+    evidence: "Ramp's own developer docs (docs.ramp.com/llms-guides/ramp-mcp.txt) name https://mcp.ramp.com/mcp, and the endpoint is on Ramp's domain. The older ramp-public/ramp_mcp repository is archived and is not this server. Not yet checked: whether Ramp accepts Hypergate's localhost redirect without an allowlist request."
+  },
+  {
+    id: "brex",
+    name: "Brex",
+    description: "Brex: cards, expenses, budgets, bills, vendors, cash accounts and accounting records, with your own Brex permissions. Browser sign-in. In beta.",
+    runtime: "remote",
+    command: "",
+    url: "https://api.brex.com/mcp",
+    transport: "http",
+    auth: "oauth",
+    official: true,
+    note: "An account or card admin must first accept the Developer API agreement (Settings, Developer) and turn on Brex in AI assistants (Settings, Beta features). After that, any employee can sign in.",
+    homepage: "https://developer.brex.com/docs/mcp",
+    category: "finance",
+    vendor: "Brex",
+    evidence: "Brex's own developer docs (developer.brex.com/docs/mcp) name https://api.brex.com/mcp, and the endpoint is on Brex's API domain. It registers clients automatically."
   },
   {
     id: "figma-devmode",
