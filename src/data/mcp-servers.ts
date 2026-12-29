@@ -390,6 +390,29 @@ export const mcpServers: McpServer[] = [
     vendor: "Meta"
   },
   {
+    id: "gmail",
+    name: "Gmail",
+    description: "Google's official Gmail MCP server: search and read mail and threads. Drafting and sending are a separate permission you turn on. Browser sign-in with Google.",
+    runtime: "remote",
+    command: "",
+    url: "https://gmailmcp.googleapis.com/mcp/v1",
+    transport: "http",
+    auth: "oauth",
+    scope: "https://www.googleapis.com/auth/gmail.readonly",
+    official: true,
+    note: "Starts read-only (gmail.readonly). Creating drafts and sending mail is a separate permission you turn on after connecting, and Google asks again for just that.",
+    oauthApp: {
+      registerUrl: "https://console.cloud.google.com/auth/clients/create",
+      secretRequired: true,
+      docsUrl: "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+      hint: "Google has no automatic app registration. Create a Web application OAuth client, turn on \"Use this client for an AI-powered agent\", enable the Gmail API and the Gmail MCP API, and paste the callback URL below as an authorized redirect URI."
+    },
+    homepage: "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server",
+    category: "productivity",
+    vendor: "Google",
+    evidence: "Google's Gmail API documentation on developers.google.com (configure-mcp-server) names https://gmailmcp.googleapis.com/mcp/v1 as the hosted Gmail MCP endpoint, which is on a Google-owned domain. Its protected-resource metadata lists accounts.google.com as the authorization server. It does not offer dynamic client registration, so sign-in needs a pre-registered OAuth client."
+  },
+  {
     id: "freee",
     name: "freee",
     description: "freee accounting, HR and payroll, invoices, time tracking and sales: deals, journals, expenses, employees and more. Browser sign-in.",
